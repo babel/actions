@@ -1,21 +1,26 @@
 name: Get modified files labels
-description: Get a list of labels matching the files modified by a pull request
+description: Gets the labels matching the files modified by a pull request
 
 inputs:
   labels:
-    description: An object in the form { "label name" -> "glob pattern" }, encoded as JSON
+    description: An object mapping each label name to a glob pattern (or an array of patterns), encoded as JSON
     required: true
   pull_number:
-    description: The PR number
+    description: The pull request number
     required: true
   token:
-    description: A GitHub access token
-    required: true
+    description: A GitHub access token with permission to read pull requests
+    required: false
+    default: ${{ github.token }}
 
 outputs:
   labels:
-    description: An array containing all the matching labels, encoded as JSON
+    description: The matching labels, encoded as a JSON array
 
 runs:
   using: node24
   main: main.js
+
+branding:
+  icon: tag
+  color: blue

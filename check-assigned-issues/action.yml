@@ -1,27 +1,28 @@
-name: Ping Assignees
-description: |
-  Ping issues assignees who have not been working on the issue anymore
+name: Ping assignees
+description: Pings issue assignees who have stopped working on the issue, and unassigns them if they don't reply
 
 inputs:
   days_before_warning:
-    description: Number of days before posting a comment to ping the user
+    description: Number of days of inactivity before posting a comment to ping the assignee
     required: true
   days_before_unassigning:
-    description: Number of days before unassigning after the warning
+    description: Number of days after the warning before unassigning the assignee
     required: true
   comment:
-    description: The comment message
+    description: The comment message. `${username}` is replaced with the assignee's username
     required: true
   bot_name:
-    description: The name of the GitHub account used to post the comment
+    description: The login of the GitHub account that posts the comment (the owner of `token`)
     required: true
   token:
-    description: A GitHub access token
-    required: true
+    description: A GitHub access token with permission to write issues
+    required: false
+    default: ${{ github.token }}
 
 runs:
   using: node24
   main: main.js
 
 branding:
-  icon: label
+  icon: user-x
+  color: orange
