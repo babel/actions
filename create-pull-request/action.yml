@@ -1,27 +1,31 @@
-name: Open a Pull Request
-description: |
-  Open a pull request from the given branch
+name: Open a pull request
+description: Opens a pull request from the given branch, unless one is already open
 
 inputs:
   branch:
-    description: The branch name
+    description: The head branch of the pull request
     required: true
   title:
-    description: The PR title
+    description: The pull request title
     required: true
   description:
-    description: The PR description
+    description: The pull request description
     required: true
   labels:
-    decription: PR labels, one for each line
-  token:
-    description: A GitHub access token
-    required: true
-  repository:
-    description: The GitHub owner and repository name. E.g. `babel/website`. By default it is the repo where the workflow is called
+    description: Labels to add to the pull request, one per line
     required: false
+  token:
+    description: >-
+      A GitHub access token with permission to write pull requests. Pull requests
+      opened with the default `GITHUB_TOKEN` do not trigger other workflows
+    required: false
+    default: ${{ github.token }}
+  repository:
+    description: The owner and repository name (e.g. `babel/website`)
+    required: false
+    default: ${{ github.repository }}
   base:
-    description: The PR base refs. E.g. `main`. By default it is the head of the repo where the workflow is called
+    description: The base branch of the pull request (e.g. `main`). Defaults to the branch the workflow runs on
     required: false
 
 runs:
@@ -29,4 +33,5 @@ runs:
   main: main.js
 
 branding:
-  icon: github
+  icon: git-pull-request
+  color: green

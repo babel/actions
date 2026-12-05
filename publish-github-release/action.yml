@@ -1,20 +1,22 @@
 name: Publish GitHub release
-description: Publishes a new release on GitHub, with the given changelog and tag
+description: Creates a draft GitHub release for the given tag, with the given changelog
 
 inputs:
   tag:
     description: The tag name
     required: true
   changelog:
-    description: The new changelog
+    description: The release notes, encoded as a JSON string (e.g. the output of `generate-lerna-changelog`)
     required: true
   token:
-    description: A GitHub access token
-    required: true
+    description: A GitHub access token with permission to write contents
+    required: false
+    default: ${{ github.token }}
 
 runs:
   using: node24
   main: main.js
 
 branding:
-  icon: github
+  icon: package
+  color: gray-dark
