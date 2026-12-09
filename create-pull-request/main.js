@@ -2,7 +2,7 @@ const cp = require("child_process");
 cp.execSync(`cd ${__dirname}; npm ci`);
 
 const core = require("@actions/core");
-const github = require("@actions/github");
+const { getOctokit } = require("@actions/github");
 
 const base = core.getInput("base") || process.env.GITHUB_REF.replace("refs/heads/", "");
 
@@ -14,10 +14,10 @@ const labels = core.getInput("labels");
 
 const [owner, repo] = (core.getInput("repository") || process.env.GITHUB_REPOSITORY).split("/");
 
-const octokit = new github.GitHub(token);
+const { rest } = getOctokit(token);
 
 (async function main() {
-  const { data: prs } = await octokit.pulls.list({
+  const { data: prs } = await rest.pulls.list({
     owner,
     repo,
     head: `${owner}:${branch}`,
@@ -27,7 +27,7 @@ const octokit = new github.GitHub(token);
 
   if (prs.length > 0) return;
 
-  const result = await octokit.pulls.create({
+  const result = await rest.pulls.create({
     owner,
     repo,
     head: branch,
@@ -38,7 +38,7 @@ const octokit = new github.GitHub(token);
   });
   console.log("Create PR response: ", result);
 
-  await octokit.issues.addLabels({
+  await rest.issues.addLabels({
     owner,
     repo,
     issue_number: result.data.number,

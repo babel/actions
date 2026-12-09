@@ -4,7 +4,12 @@
     "version": "1.0.0",
     "license": "MIT",
     "dependencies": {
-        "@actions/core": "^1.10.0",
-        "lerna-changelog": "^1.0.1"
+        "@actions/core": "^2.0.3",
+        "lerna-changelog": "^2.2.0"
+    },
+    "overrides": {
+        "lerna-changelog": {
+            "make-fetch-happen": "^16.0.2"
+        }
     }
 }
