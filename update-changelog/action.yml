@@ -1,12 +1,16 @@
 name: Update changelog
-description: Updates the CHANGELOG.md file with the contents provided as input
+description: >-
+  Inserts the given changelog into the changelog file, after the
+  `<!-- insert-new-changelog-here -->` marker
 
 inputs:
   changelog:
-    description: The new changelog
+    description: The new changelog, encoded as a JSON string (e.g. the output of `generate-lerna-changelog`)
     required: true
   filename:
-    description: The name of the changelog file
+    description: The path of the changelog file, relative to the workspace
+    required: false
+    default: CHANGELOG.md
 
 runs:
   using: node24
@@ -14,3 +18,4 @@ runs:
 
 branding:
   icon: file-text
+  color: yellow

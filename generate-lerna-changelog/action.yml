@@ -1,17 +1,22 @@
 name: Generate changelog
-description: Uses lerna-changelog to generate the changelog from a tag to another
+description: >-
+  Uses lerna-changelog to generate the changelog between two tags. Requires the
+  `GITHUB_AUTH` environment variable to be set to a GitHub access token
 
 inputs:
   from:
-    description: Old tag
+    description: The old tag
+    required: true
   to:
-    description: New tag
+    description: The new tag
+    required: true
   filter:
     description: Only consider tags containing this substring
+    required: false
 
 outputs:
   changelog:
-    description: The new changelog, formatted as a JSON string
+    description: The new changelog, encoded as a JSON string
 
 runs:
   using: node24

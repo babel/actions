@@ -1,19 +1,24 @@
 name: Get release tags
-description: Gets the new tag and last tag
+description: >-
+  Gets the latest tag reachable from HEAD and the tag before it. Requires a
+  checkout that includes tags (e.g. `fetch-depth: 0`)
 
 inputs:
   prefix:
-    description: Only looks for tags matching this prefix
+    description: Only consider tags starting with this prefix
+    required: false
+    default: ""
 
 outputs:
   old:
-    description: The old tag
+    description: The previous tag
   new:
-    description: The new tag
+    description: The latest tag reachable from HEAD
 
 runs:
   using: node24
   main: main.js
 
 branding:
-  icon: label
+  icon: tag
+  color: purple

@@ -1,17 +1,22 @@
 name: Add labels
-description: Add the given labels to a given issue or pull request
+description: Adds the given labels to an issue or pull request
 
 inputs:
   labels:
-    description: A list of labels to add, encoded as a JSON array
+    description: The labels to add, encoded as a JSON array (e.g. `["bug", "help wanted"]`)
     required: true
   number:
     description: The number of the issue or pull request
     required: true
   token:
-    description: A GitHub access token
-    required: true
+    description: A GitHub access token with permission to write issues and pull requests
+    required: false
+    default: ${{ github.token }}
 
 runs:
   using: node24
   main: main.js
+
+branding:
+  icon: tag
+  color: blue
