@@ -2,8 +2,7 @@ const cp = require("child_process");
 cp.execSync(`cd ${__dirname}; npm ci`);
 
 const core = require("@actions/core");
-const github = require("@actions/github");
-const fetch = require("node-fetch");
+const { getOctokit } = require("@actions/github");
 const cheerio = require("cheerio");
 
 const get = name => core.getInput(name, { required: true });
@@ -18,14 +17,14 @@ const WAIT_BEFORE_UNASSIGNING = get("days_before_unassigning") * MILLIS_PER_DAY;
 
 const [owner, repo] = process.env.GITHUB_REPOSITORY.split("/");
 
-const octokit = new github.GitHub(token);
+const { rest } = getOctokit(token);
 
 getAssignedIssues({ owner, repo }).then(
   parallel(async ({ number, assignee, hasPRs }) => {
     if (hasPRs) return;
 
     try {
-      await octokit.repos.checkCollaborator({
+      await rest.repos.checkCollaborator({
         owner,
         repo,
         username: assignee,
@@ -37,7 +36,7 @@ getAssignedIssues({ owner, repo }).then(
       return;
     } catch {}
 
-    const comments = await octokit.issues.listComments({
+    const comments = await rest.issues.listComments({
       owner,
       repo,
       issue_number: number,
@@ -56,7 +55,7 @@ getAssignedIssues({ owner, repo }).then(
 
     if (time > WAIT_BEFORE_UNASSIGNING + WAIT_BEFORE_WARNING) {
       console.log(`Issue #${number} - Unassigning.`);
-      await octokit.issues.removeAssignees({
+      await rest.issues.removeAssignees({
         owner,
         repo,
         issue_number: number,
@@ -67,7 +66,7 @@ getAssignedIssues({ owner, repo }).then(
         console.log(`Issue #${number} - Already warned.`);
       } else {
         console.log(`Issue #${number} - Warning.`);
-        await octokit.issues.createComment({
+        await rest.issues.createComment({
           owner,
           repo,
           issue_number: number,

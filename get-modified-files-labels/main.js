@@ -2,7 +2,7 @@ const cp = require("child_process");
 cp.execSync(`cd ${__dirname}; npm ci`);
 
 const core = require("@actions/core");
-const github = require("@actions/github");
+const { getOctokit } = require("@actions/github");
 const picomatch = require("picomatch");
 
 const token = core.getInput("token", { required: true });
@@ -15,9 +15,9 @@ const matchers = Object.entries(labels).map(([label, globs]) => ({
   matches: picomatch(globs)
 }));
 
-const octokit = new github.GitHub(token);
+const { rest } = getOctokit(token);
 
-octokit.pulls
+rest.pulls
   .listFiles({ owner, repo, pull_number: number })
   .then(({ status, data: files }) => {
     if (status < 200 || status >= 300) {

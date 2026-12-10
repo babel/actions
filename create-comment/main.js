@@ -2,16 +2,16 @@ const cp = require("child_process");
 cp.execSync(`cd ${__dirname}; npm ci`);
 
 const core = require("@actions/core");
-const github = require("@actions/github");
+const { getOctokit } = require("@actions/github");
 
 const token = core.getInput("token", { required: true });
 const comment = core.getInput("comment", { required: true });
 const issue = core.getInput("issue", { required: true });
 const [owner, repo] = process.env.GITHUB_REPOSITORY.split("/");
 
-const octokit = new github.GitHub(token);
+const { rest } = getOctokit(token);
 
-octokit.issues.createComment({
+rest.issues.createComment({
   owner,
   repo,
   issue_number: issue,
